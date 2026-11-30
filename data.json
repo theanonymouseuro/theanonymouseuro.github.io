@@ -1,0 +1,8 @@
+{
+  "schema": 2,
+  "status": "not_open",
+  "currency": "EUR",
+  "updated": "2026-11-30T00:00:00Z",
+  "totals": { "contributions": 0, "gross": 0, "fees": 0, "refunds": 0, "taxes_paid": 0, "tax_outstanding": 0, "net": 0 },
+  "log": []
+}

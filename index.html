@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Anonymous Euro — Can 100 million strangers make one stranger rich?</title>
+<meta name="description" content="A public experiment: an anonymous person asks strangers for €1 each, openly for personal use. No charity. No sob story. Just curiosity.">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0E0E0E">
+<meta property="og:title" content="The Anonymous Euro">
+<meta property="og:description" content="Can 100 million strangers make one stranger rich? No charity. No sob story. Just curiosity.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2230%22 fill=%22%23C9A227%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-size=%2236%22 text-anchor=%22middle%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22%230E0E0E%22%3E%3F%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--gold:#D4AF37;--gold-2:#E8C85A;--ink:#0E0E0E;--panel:#171614;--line:#34312b;--paper:#F4F1EA;--text:#E6E1D6;--muted:#B9B2A3;--focus:#FFE08A}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;font-size:17px}
+  a{color:var(--gold-2)}
+  :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--gold);color:var(--ink);padding:8px 14px;border-radius:8px;font-weight:700;z-index:10}
+  .skip:focus{left:8px}
+  header.top{display:flex;justify-content:flex-end;max-width:760px;margin:0 auto;padding:14px 20px 0}
+  .langs{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .langs span{color:var(--muted);font-size:13px;margin-right:4px}
+  .langs button{background:none;border:1px solid var(--line);color:var(--muted);padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13px;min-height:32px}
+  .langs button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-2)}
+  main{max-width:760px;margin:0 auto;padding:24px 20px 64px}
+  .hero{text-align:center;padding:24px 0 8px}
+  .coin{width:104px;height:104px;border-radius:50%;margin:0 auto 28px;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:800;color:var(--ink);
+    background:radial-gradient(circle at 35% 30%,#f1d77a,var(--gold) 58%,#8f7214);box-shadow:0 0 0 6px rgba(212,175,55,.08),0 0 60px rgba(212,175,55,.22);animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+  h1{font-size:clamp(30px,6.4vw,50px);line-height:1.12;letter-spacing:-.02em;color:var(--paper);text-wrap:balance;margin-bottom:14px}
+  .sub{font-size:clamp(18px,3.4vw,22px);color:var(--gold-2);font-weight:600;margin-bottom:12px}
+  .lead{color:var(--muted);max-width:560px;margin:0 auto}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:36px 0 18px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px;text-align:center}
+  .stat.big{grid-column:1/-1;padding:26px 18px}
+  .label{display:block;color:var(--muted);font-size:14px;letter-spacing:.02em;margin-bottom:6px}
+  .value{font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums;word-break:break-word}
+  .big .value{font-size:clamp(36px,9vw,64px);line-height:1.1}
+  .stat:not(.big) .value{font-size:clamp(24px,6vw,34px)}
+  .value.state{font-family:inherit;font-size:clamp(20px,4.6vw,28px)!important;color:var(--text)}
+  .note{color:var(--muted);font-size:13.5px;margin-top:8px}
+  .progress{grid-column:1/-1}
+  .bar{height:12px;background:#24221e;border-radius:6px;overflow:hidden;margin:10px 0 6px}
+  .fill{height:100%;width:0;background:linear-gradient(90deg,#8f7214,var(--gold),var(--gold-2));transition:width 1.2s ease}
+  .updated{color:var(--muted);font-size:13.5px;text-align:center;margin:4px 0 28px}
+  .actions{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 30px;border-radius:999px;font-weight:800;font-size:18px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+  .btn.primary{background:var(--gold);color:var(--ink)}
+  .btn.primary:hover{background:var(--gold-2)}
+  .btn.ghost{background:transparent;color:var(--gold-2);border:2px solid var(--gold)}
+  .btn.ghost:hover{background:rgba(212,175,55,.1)}
+  .btn[aria-disabled="true"]{background:#2a2824;color:var(--muted);cursor:not-allowed}
+  .paynote{color:var(--muted);font-size:14px;text-align:center;max-width:520px}
+  .sharemsg{min-height:1.4em;font-size:14px;color:var(--gold-2);text-align:center}
+  .copybox{display:none;width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px;border-radius:8px;font:inherit;font-size:14px}
+  .social{display:none;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .social a{color:var(--text);border:1px solid var(--line);border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+  section{margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+  h2{font-size:22px;color:var(--gold-2);margin-bottom:14px;letter-spacing:-.01em}
+  h3{font-size:17px;color:var(--paper);margin:22px 0 10px}
+  p{margin-bottom:12px}
+  .timeline{list-style:none;position:relative;margin-left:8px}
+  .timeline li{position:relative;padding:0 0 20px 28px;border-left:2px solid var(--line)}
+  .timeline li:last-child{border-left-color:transparent}
+  .timeline li::before{content:"";position:absolute;left:-8px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--ink);border:2px solid var(--line)}
+  .timeline li.done::before{background:var(--gold);border-color:var(--gold)}
+  .timeline li.now::before{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.18)}
+  .timeline strong{color:var(--paper)}
+  .tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-left:8px;color:var(--muted);vertical-align:2px}
+  .done .tag,.now .tag{border-color:var(--gold);color:var(--gold-2)}
+  .ms{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;list-style:none}
+  .ms li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .ms .n{display:block;font-family:ui-monospace,Menlo,monospace;font-weight:700;color:var(--paper);font-size:15px}
+  .ms .s{font-size:12.5px;color:var(--muted)}
+  .ms li.hit{border-color:var(--gold)} .ms li.hit .n{color:var(--gold)}
+  .fin{display:grid;grid-template-columns:1fr auto;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .fin div{padding:11px 16px;border-bottom:1px solid var(--line)}
+  .fin div:nth-last-child(-n+2){border-bottom:0;font-weight:700;color:var(--paper)}
+  .fin .amt{text-align:right;font-family:ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}
+  .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px;min-width:620px}
+  th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{color:var(--muted);font-weight:600;background:var(--panel)}
+  th:first-child,td:first-child,th:last-child,td:last-child{text-align:left}
+  td:last-child{white-space:normal}
+  .empty{color:var(--muted);font-size:15px;background:var(--panel);border:1px dashed var(--line);border-radius:12px;padding:16px}
+  details{border:1px solid var(--line);border-radius:12px;padding:0 16px;margin-bottom:10px;background:var(--panel)}
+  summary{cursor:pointer;padding:14px 0;font-weight:600;color:var(--paper);list-style-position:outside}
+  details p{color:var(--text);padding-bottom:6px}
+  ul.plain{padding-left:20px} ul.plain li{margin-bottom:8px}
+  footer{margin-top:56px;color:var(--muted);font-size:13px;text-align:center}
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:520px){.stats{grid-template-columns:1fr}.btn{width:100%}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="top">
+  <nav class="langs" id="langs" aria-label="Language"><span data-i18n="langLabel">Language</span></nav>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="coin" aria-hidden="true">?</div>
+    <h1 data-i18n="h1">Can 100 million strangers make one stranger rich?</h1>
+    <p class="sub" data-i18n="sub">No charity. No sob story. Just curiosity.</p>
+    <p class="lead" data-i18n="lead">An anonymous person asks strangers for €1 each, openly for personal use. Every euro, fee and tax will be published.</p>
+  </div>
+
+  <div class="stats" aria-live="polite">
+    <div class="stat big">
+      <span class="label" data-i18n="amountLabel">Collected (gross)</span>
+      <span class="value" id="v-gross">…</span>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="contribLabel">Contributions received</span>
+      <span class="value" id="v-contrib">…</span>
+      <p class="note" data-i18n="contribNote">Counts payments, not people. One person may contribute more than once.</p>
+    </div>
+    <div class="stat">
+      <span class="label" data-i18n="netLabel">Net proceeds</span>
+      <span class="value" id="v-net">…</span>
+      <p class="note" data-i18n="netNote">After fees, refunds and taxes. Details below.</p>
+    </div>
+    <div class="stat progress">
+      <span class="label" data-i18n="goalLabel">Goal: 100,000,000 contributions</span>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="bar" aria-label="Progress"><div class="fill" id="fill"></div></div>
+      <span class="note" id="v-pct">…</span>
+    </div>
+  </div>
+  <p class="updated" id="updated"></p>
+
+  <div class="actions">
+    <a class="btn primary" id="give" role="link" aria-disabled="true" data-i18n="payClosed">Contributions not open yet</a>
+    <p class="paynote" data-i18n="payNote">Payments stay closed until a payment provider and the tax position are confirmed in writing.</p>
+    <button class="btn ghost" id="share" type="button"><span aria-hidden="true">↗</span> <span data-i18n="share">Share the experiment</span></button>
+    <p class="sharemsg" id="sharemsg" role="status"></p>
+    <input class="copybox" id="copybox" readonly aria-label="Link">
+    <nav class="social" id="social" aria-label="Social media"></nav>
+  </div>
+
+  <section class="reveal" id="what">
+    <h2 data-i18n="whatH">What this is</h2>
+    <p data-i18n="what1">A public experiment: will strangers give one euro to an anonymous person who says plainly that the money is for personal use?</p>
+    <p data-i18n="what2">There is no cause and no reward. The videos and this log are free for everyone, whether or not they give.</p>
+  </section>
+
+  <section class="reveal" id="timeline">
+    <h2 data-i18n="timelineH">Timeline and milestones</h2>
+    <ol class="timeline">
+      <li class="done" id="tl1"><strong data-i18n="ph1">Preparation</strong><span class="tag" data-i18n="stDone">Done</span><p data-i18n="ph1d">Website, rules and materials prepared.</p></li>
+      <li class="now" id="tl2"><strong data-i18n="ph2">Checks</strong><span class="tag" data-i18n="stNow">In progress</span><p data-i18n="ph2d">Written confirmation from a payment provider and from the tax authority.</p></li>
+      <li id="tl3"><strong data-i18n="ph3">Launch</strong><span class="tag" data-i18n="stNext">Not started</span><p data-i18n="ph3d">Contributions open. The date will be announced here first.</p></li>
+    </ol>
+    <h3 data-i18n="msH">Milestones (contributions)</h3>
+    <ul class="ms" id="ms"></ul>
+  </section>
+
+  <section class="reveal" id="money">
+    <h2 data-i18n="finH">Financial transparency</h2>
+    <p data-i18n="finIntro">All figures are copied from payment-provider statements. Taxes are shown once assessed or paid.</p>
+    <div class="fin" id="fin"></div>
+    <h3 data-i18n="logH">Transparency log</h3>
+    <div id="log"></div>
+  </section>
+
+  <section class="reveal" id="faq">
+    <h2 data-i18n="faqH">FAQ</h2>
+    <details><summary data-i18n="q1">Where does the money go?</summary><p data-i18n="a1">To me, personally. It is not charity and it is not tax-deductible.</p></details>
+    <details><summary data-i18n="q2">Why anonymous?</summary><p data-i18n="a2">So the experiment is about the question, not about a person. I am anonymous to the public, not to the payment provider or the tax authority.</p></details>
+    <details><summary data-i18n="q3">Is this a scam?</summary><p data-i18n="a3">A fair question. Nothing is promised, every number comes from payment records, and payments stay closed until the legal checks are done.</p></details>
+    <details><summary data-i18n="q4">Can I get my euro back?</summary><p data-i18n="a4">The refund rules will be published here before contributions open.</p></details>
+    <details><summary data-i18n="q5">Will you see my card details?</summary><p data-i18n="a5">No. Payments will be handled by a licensed payment provider, named here once approved.</p></details>
+    <details><summary data-i18n="q6">Who should not contribute?</summary><p data-i18n="a6">Anyone under 18, and anyone who cannot easily spare €1.</p></details>
+  </section>
+
+  <section class="reveal" id="privacy">
+    <h2 data-i18n="privH">Privacy</h2>
+    <ul class="plain">
+      <li data-i18n="priv1">This page sets no cookies, uses no analytics or trackers, and asks you for no personal data. Your language choice is not stored.</li>
+      <li data-i18n="priv2">This site is intended to be hosted on GitHub Pages. GitHub logs and stores visitors' IP addresses for security purposes, under its own privacy statement. I have no access to those logs.</li>
+      <li data-i18n="priv3">When contributions open, the payment provider will process your payment details under its own privacy policy. What I receive from it will be listed here before launch.</li>
+      <li data-i18n="priv4">The share button uses your device's own share menu or copies the link. Nothing is sent to me.</li>
+    </ul>
+  </section>
+
+  <footer>The Anonymous Euro</footer>
+</main>
+
+<script>
+"use strict";
+/* ---- Configuration (edit only after approval) ---- */
+const GOAL = 100000000;
+const PAY_URL = "";          // stays empty: payments disabled
+const SOCIAL = {TikTok:"https://www.tiktok.com/@theanonymouseuro",Instagram:"https://www.instagram.com/theanonymouseuro/",YouTube:"https://www.youtube.com/@theanonymouseuro",X:"https://x.com/theanoneuro"};
+const DATA_URL = "data.json";
+const CANONICAL_URL = "https://theanonymouseuro.github.io/";
+const IS_LOCAL = ["localhost","127.0.0.1"].includes(location.hostname);
+
+const T = {
+en:{langLabel:"Language",skip:"Skip to content",h1:"Can 100 million strangers make one stranger rich?",sub:"No charity. No sob story. Just curiosity.",lead:"An anonymous person asks strangers for €1 each, openly for personal use. Every euro, fee and tax will be published.",amountLabel:"Collected (gross)",contribLabel:"Contributions received",contribNote:"Counts payments, not people. One person may contribute more than once.",netLabel:"Net proceeds",netNote:"After fees, refunds and taxes. Details below.",goalLabel:"Goal: 100,000,000 contributions",pct:"{p} of the goal",notOpen:"Not open yet",unavailable:"Temporarily unavailable",updated:"Last updated {d}. Updated by hand from payment-provider records — not live.",updatedNone:"Figures appear here once contributions open.",updatedErr:"The figures could not be loaded or did not pass validation, so none are shown.",payClosed:"Contributions not open yet",give:"Give €1",payNote:"Payments stay closed until a payment provider and the tax position are confirmed in writing.",share:"Share the experiment",shareText:"Can 100 million strangers make one stranger rich? No charity. No sob story. Just curiosity.",copied:"Link copied.",copyFail:"Copy this link:",whatH:"What this is",what1:"A public experiment: will strangers give one euro to an anonymous person who says plainly that the money is for personal use?",what2:"There is no cause and no reward. The videos and this log are free for everyone, whether or not they give.",timelineH:"Timeline and milestones",ph1:"Preparation",ph1d:"Website, rules and materials prepared.",ph2:"Checks",ph2d:"Written confirmation from a payment provider and from the tax authority.",ph3:"Launch",ph3d:"Contributions open. The date will be announced here first.",stDone:"Done",stNow:"In progress",stLive:"Live",stClosed:"Closed",stNext:"Not started",msH:"Milestones (contributions)",msHit:"Reached",msOpen:"Not reached",msUnknown:"Unknown",finH:"Financial transparency",finIntro:"All figures are copied from payment-provider statements. Taxes are shown once assessed or paid.",gross:"Gross contributions",fees:"Payment fees",refunds:"Refunds and chargebacks",taxesPaid:"Taxes paid",taxOwed:"Tax owed, not yet paid",net:"Net proceeds",logH:"Transparency log",logEmpty:"No entries yet. The log starts when contributions open.",logErr:"The log is temporarily unavailable.",colDate:"Date",colContrib:"Contributions",colGross:"Gross",colFees:"Fees",colRefunds:"Refunds",colTaxes:"Taxes paid",colNet:"Net",colNote:"Note",faqH:"FAQ",q1:"Where does the money go?",a1:"To me, personally. It is not charity and it is not tax-deductible.",q2:"Why anonymous?",a2:"So the experiment is about the question, not about a person. I am anonymous to the public, not to the payment provider or the tax authority.",q3:"Is this a scam?",a3:"A fair question. Nothing is promised, every number comes from payment records, and payments stay closed until the legal checks are done.",q4:"Can I get my euro back?",a4:"The refund rules will be published here before contributions open.",q5:"Will you see my card details?",a5:"No. Payments will be handled by a licensed payment provider, named here once approved.",q6:"Who should not contribute?",a6:"Anyone under 18, and anyone who cannot easily spare €1.",privH:"Privacy",priv1:"This page sets no cookies, uses no analytics or trackers, and asks you for no personal data. Your language choice is not stored.",priv2:"This site is intended to be hosted on GitHub Pages. GitHub logs and stores visitors' IP addresses for security purposes, under its own privacy statement. I have no access to those logs.",priv3:"When contributions open, the payment provider will process your payment details under its own privacy policy. What I receive from it will be listed here before launch.",priv4:"The share button uses your device's own share menu or copies the link. Nothing is sent to me."},
+nl:{langLabel:"Taal",skip:"Naar de inhoud",h1:"Kunnen 100 miljoen vreemden één vreemde rijk maken?",sub:"Geen goed doel. Geen zielig verhaal. Gewoon nieuwsgierigheid.",lead:"Een anonieme persoon vraagt vreemden om elk €1, openlijk voor persoonlijk gebruik. Elke euro, elke kost en elke belasting wordt gepubliceerd.",amountLabel:"Ingezameld (bruto)",contribLabel:"Ontvangen bijdragen",contribNote:"Telt betalingen, geen personen. Iemand kan meer dan eens bijdragen.",netLabel:"Netto-opbrengst",netNote:"Na kosten, terugbetalingen en belastingen. Details hieronder.",goalLabel:"Doel: 100.000.000 bijdragen",pct:"{p} van het doel",notOpen:"Nog niet open",unavailable:"Tijdelijk niet beschikbaar",updated:"Laatst bijgewerkt {d}. Met de hand bijgewerkt uit gegevens van de betaalprovider — niet live.",updatedNone:"Cijfers verschijnen hier zodra bijdragen open zijn.",updatedErr:"De cijfers konden niet geladen worden of slaagden niet voor de controle, dus er worden er geen getoond.",payClosed:"Bijdragen nog niet open",give:"Geef €1",payNote:"Betalingen blijven gesloten tot een betaalprovider en de fiscale situatie schriftelijk bevestigd zijn.",share:"Deel het experiment",shareText:"Kunnen 100 miljoen vreemden één vreemde rijk maken? Geen goed doel. Geen zielig verhaal. Gewoon nieuwsgierigheid.",copied:"Link gekopieerd.",copyFail:"Kopieer deze link:",whatH:"Wat dit is",what1:"Een publiek experiment: geven vreemden één euro aan een anonieme persoon die eerlijk zegt dat het geld voor persoonlijk gebruik is?",what2:"Er is geen goed doel en geen beloning. De video's en dit logboek zijn gratis voor iedereen, of je nu geeft of niet.",timelineH:"Tijdlijn en mijlpalen",ph1:"Voorbereiding",ph1d:"Website, regels en materiaal voorbereid.",ph2:"Controles",ph2d:"Schriftelijke bevestiging van een betaalprovider en van de belastingdienst.",ph3:"Lancering",ph3d:"Bijdragen gaan open. De datum wordt eerst hier aangekondigd.",stDone:"Klaar",stNow:"Bezig",stLive:"Live",stClosed:"Afgesloten",stNext:"Nog niet gestart",msH:"Mijlpalen (bijdragen)",msHit:"Bereikt",msOpen:"Niet bereikt",msUnknown:"Onbekend",finH:"Financiële transparantie",finIntro:"Alle cijfers komen uit de overzichten van de betaalprovider. Belastingen worden getoond zodra ze vastgesteld of betaald zijn.",gross:"Bruto bijdragen",fees:"Betaalkosten",refunds:"Terugbetalingen en chargebacks",taxesPaid:"Betaalde belastingen",taxOwed:"Verschuldigde belasting, nog niet betaald",net:"Netto-opbrengst",logH:"Transparantielogboek",logEmpty:"Nog geen regels. Het logboek start zodra bijdragen open zijn.",logErr:"Het logboek is tijdelijk niet beschikbaar.",colDate:"Datum",colContrib:"Bijdragen",colGross:"Bruto",colFees:"Kosten",colRefunds:"Terugbetaald",colTaxes:"Bel. betaald",colNet:"Netto",colNote:"Opmerking",faqH:"Veelgestelde vragen",q1:"Waar gaat het geld naartoe?",a1:"Naar mij, persoonlijk. Het is geen goed doel en niet fiscaal aftrekbaar.",q2:"Waarom anoniem?",a2:"Zodat het experiment over de vraag gaat, niet over een persoon. Ik ben anoniem voor het publiek, niet voor de betaalprovider of de belastingdienst.",q3:"Is dit oplichting?",a3:"Een terechte vraag. Er wordt niets beloofd, elk cijfer komt uit betaalgegevens en betalingen blijven gesloten tot de juridische controles klaar zijn.",q4:"Kan ik mijn euro terugkrijgen?",a4:"De regels voor terugbetaling worden hier gepubliceerd voordat bijdragen opengaan.",q5:"Zie je mijn kaartgegevens?",a5:"Nee. Betalingen worden verwerkt door een erkende betaalprovider, die hier vermeld wordt zodra hij goedgekeurd is.",q6:"Wie mag beter niet bijdragen?",a6:"Iedereen onder 18 jaar, en iedereen die €1 niet makkelijk kan missen.",privH:"Privacy",priv1:"Deze pagina plaatst geen cookies, gebruikt geen analytics of trackers en vraagt je geen persoonsgegevens. Je taalkeuze wordt niet opgeslagen.",priv2:"Deze site zal gehost worden op GitHub Pages. GitHub registreert en bewaart de IP-adressen van bezoekers voor beveiligingsdoeleinden, volgens zijn eigen privacyverklaring. Ik heb geen toegang tot die logs.",priv3:"Zodra bijdragen opengaan, verwerkt de betaalprovider je betaalgegevens volgens zijn eigen privacybeleid. Wat ik van hem ontvang, wordt hier vóór de lancering vermeld.",priv4:"De deelknop gebruikt het deelmenu van je eigen toestel of kopieert de link. Er wordt niets naar mij gestuurd."},
+fr:{langLabel:"Langue",skip:"Aller au contenu",h1:"100 millions d'inconnus peuvent-ils rendre un inconnu riche ?",sub:"Pas de charité. Pas d'histoire larmoyante. Juste de la curiosité.",lead:"Une personne anonyme demande 1 € à des inconnus, ouvertement pour un usage personnel. Chaque euro, chaque frais et chaque impôt sera publié.",amountLabel:"Collecté (brut)",contribLabel:"Contributions reçues",contribNote:"Compte des paiements, pas des personnes. Une personne peut contribuer plusieurs fois.",netLabel:"Produit net",netNote:"Après frais, remboursements et impôts. Détails ci-dessous.",goalLabel:"Objectif : 100 000 000 contributions",pct:"{p} de l'objectif",notOpen:"Pas encore ouvert",unavailable:"Temporairement indisponible",updated:"Dernière mise à jour {d}. Mis à jour à la main à partir des relevés du prestataire de paiement — pas en direct.",updatedNone:"Les chiffres apparaîtront ici à l'ouverture des contributions.",updatedErr:"Les chiffres n'ont pas pu être chargés ou n'ont pas passé la vérification ; aucun n'est affiché.",payClosed:"Contributions pas encore ouvertes",give:"Donner 1 €",payNote:"Les paiements restent fermés jusqu'à la confirmation écrite d'un prestataire de paiement et de la situation fiscale.",share:"Partager l'expérience",shareText:"100 millions d'inconnus peuvent-ils rendre un inconnu riche ? Pas de charité. Pas d'histoire larmoyante. Juste de la curiosité.",copied:"Lien copié.",copyFail:"Copiez ce lien :",whatH:"De quoi s'agit-il",what1:"Une expérience publique : des inconnus donneront-ils un euro à une personne anonyme qui dit clairement que l'argent est pour un usage personnel ?",what2:"Pas de cause, pas de récompense. Les vidéos et ce journal sont gratuits pour tous, que l'on donne ou non.",timelineH:"Calendrier et étapes",ph1:"Préparation",ph1d:"Site, règles et supports préparés.",ph2:"Vérifications",ph2d:"Confirmation écrite d'un prestataire de paiement et de l'administration fiscale.",ph3:"Lancement",ph3d:"Ouverture des contributions. La date sera d'abord annoncée ici.",stDone:"Terminé",stNow:"En cours",stLive:"En cours",stClosed:"Terminé",stNext:"Pas commencé",msH:"Étapes (contributions)",msHit:"Atteint",msOpen:"Non atteint",msUnknown:"Inconnu",finH:"Transparence financière",finIntro:"Tous les chiffres sont repris des relevés du prestataire de paiement. Les impôts sont indiqués une fois établis ou payés.",gross:"Contributions brutes",fees:"Frais de paiement",refunds:"Remboursements et rétrofacturations",taxesPaid:"Impôts payés",taxOwed:"Impôt dû, pas encore payé",net:"Produit net",logH:"Journal de transparence",logEmpty:"Aucune entrée pour l'instant. Le journal commence à l'ouverture des contributions.",logErr:"Le journal est temporairement indisponible.",colDate:"Date",colContrib:"Contributions",colGross:"Brut",colFees:"Frais",colRefunds:"Remb.",colTaxes:"Impôts payés",colNet:"Net",colNote:"Note",faqH:"FAQ",q1:"Où va l'argent ?",a1:"À moi, personnellement. Ce n'est pas de la charité et ce n'est pas déductible.",q2:"Pourquoi l'anonymat ?",a2:"Pour que l'expérience porte sur la question, pas sur une personne. Je suis anonyme pour le public, pas pour le prestataire de paiement ni pour l'administration fiscale.",q3:"Est-ce une arnaque ?",a3:"Question légitime. Rien n'est promis, chaque chiffre provient des relevés de paiement et les paiements restent fermés jusqu'à la fin des vérifications juridiques.",q4:"Puis-je récupérer mon euro ?",a4:"Les règles de remboursement seront publiées ici avant l'ouverture des contributions.",q5:"Verrez-vous mes données de carte ?",a5:"Non. Les paiements seront traités par un prestataire de paiement agréé, nommé ici une fois approuvé.",q6:"Qui ne devrait pas contribuer ?",a6:"Les moins de 18 ans, et toute personne qui ne peut pas facilement se passer de 1 €.",privH:"Vie privée",priv1:"Cette page ne dépose aucun cookie, n'utilise ni statistiques ni traceurs et ne vous demande aucune donnée personnelle. Votre choix de langue n'est pas enregistré.",priv2:"Ce site est destiné à être hébergé sur GitHub Pages. GitHub enregistre et conserve les adresses IP des visiteurs à des fins de sécurité, selon sa propre déclaration de confidentialité. Je n'ai pas accès à ces journaux.",priv3:"À l'ouverture des contributions, le prestataire de paiement traitera vos données de paiement selon sa propre politique. Ce que j'en reçois sera indiqué ici avant le lancement.",priv4:"Le bouton de partage utilise le menu de partage de votre appareil ou copie le lien. Rien ne m'est envoyé."},
+de:{langLabel:"Sprache",skip:"Zum Inhalt",h1:"Können 100 Millionen Fremde einen Fremden reich machen?",sub:"Keine Wohltätigkeit. Keine Mitleidsgeschichte. Nur Neugier.",lead:"Eine anonyme Person bittet Fremde um je 1 €, offen für den persönlichen Gebrauch. Jeder Euro, jede Gebühr und jede Steuer wird veröffentlicht.",amountLabel:"Gesammelt (brutto)",contribLabel:"Erhaltene Beiträge",contribNote:"Zählt Zahlungen, nicht Personen. Eine Person kann mehrmals beitragen.",netLabel:"Nettoerlös",netNote:"Nach Gebühren, Erstattungen und Steuern. Details unten.",goalLabel:"Ziel: 100.000.000 Beiträge",pct:"{p} des Ziels",notOpen:"Noch nicht geöffnet",unavailable:"Vorübergehend nicht verfügbar",updated:"Zuletzt aktualisiert {d}. Von Hand aus Daten des Zahlungsanbieters aktualisiert — nicht live.",updatedNone:"Zahlen erscheinen hier, sobald Beiträge möglich sind.",updatedErr:"Die Zahlen konnten nicht geladen werden oder haben die Prüfung nicht bestanden, daher wird keine angezeigt.",payClosed:"Beiträge noch nicht geöffnet",give:"1 € geben",payNote:"Zahlungen bleiben geschlossen, bis ein Zahlungsanbieter und die steuerliche Lage schriftlich bestätigt sind.",share:"Experiment teilen",shareText:"Können 100 Millionen Fremde einen Fremden reich machen? Keine Wohltätigkeit. Keine Mitleidsgeschichte. Nur Neugier.",copied:"Link kopiert.",copyFail:"Diesen Link kopieren:",whatH:"Worum es geht",what1:"Ein öffentliches Experiment: Geben Fremde einer anonymen Person einen Euro, die offen sagt, dass das Geld für den persönlichen Gebrauch ist?",what2:"Kein Zweck, keine Belohnung. Die Videos und dieses Protokoll sind für alle kostenlos, ob man gibt oder nicht.",timelineH:"Zeitplan und Meilensteine",ph1:"Vorbereitung",ph1d:"Website, Regeln und Material vorbereitet.",ph2:"Prüfungen",ph2d:"Schriftliche Bestätigung eines Zahlungsanbieters und der Steuerbehörde.",ph3:"Start",ph3d:"Beiträge werden geöffnet. Das Datum wird zuerst hier angekündigt.",stDone:"Erledigt",stNow:"Läuft",stLive:"Live",stClosed:"Beendet",stNext:"Nicht begonnen",msH:"Meilensteine (Beiträge)",msHit:"Erreicht",msOpen:"Nicht erreicht",msUnknown:"Unbekannt",finH:"Finanzielle Transparenz",finIntro:"Alle Zahlen stammen aus den Abrechnungen des Zahlungsanbieters. Steuern werden angezeigt, sobald sie festgesetzt oder bezahlt sind.",gross:"Bruttobeiträge",fees:"Zahlungsgebühren",refunds:"Erstattungen und Rückbuchungen",taxesPaid:"Bezahlte Steuern",taxOwed:"Geschuldete Steuer, noch nicht bezahlt",net:"Nettoerlös",logH:"Transparenzprotokoll",logEmpty:"Noch keine Einträge. Das Protokoll beginnt, sobald Beiträge möglich sind.",logErr:"Das Protokoll ist vorübergehend nicht verfügbar.",colDate:"Datum",colContrib:"Beiträge",colGross:"Brutto",colFees:"Gebühren",colRefunds:"Erstattet",colTaxes:"Steuern bez.",colNet:"Netto",colNote:"Notiz",faqH:"Häufige Fragen",q1:"Wohin geht das Geld?",a1:"An mich, persönlich. Es ist keine Spende für einen guten Zweck und nicht steuerlich absetzbar.",q2:"Warum anonym?",a2:"Damit es im Experiment um die Frage geht, nicht um eine Person. Ich bin für die Öffentlichkeit anonym, nicht für den Zahlungsanbieter oder die Steuerbehörde.",q3:"Ist das Betrug?",a3:"Eine berechtigte Frage. Nichts wird versprochen, jede Zahl stammt aus Zahlungsdaten, und Zahlungen bleiben geschlossen, bis die rechtlichen Prüfungen abgeschlossen sind.",q4:"Bekomme ich meinen Euro zurück?",a4:"Die Erstattungsregeln werden hier veröffentlicht, bevor Beiträge möglich sind.",q5:"Sehen Sie meine Kartendaten?",a5:"Nein. Zahlungen wickelt ein zugelassener Zahlungsanbieter ab, der hier nach seiner Freigabe genannt wird.",q6:"Wer sollte nicht beitragen?",a6:"Niemand unter 18 und niemand, der 1 € nicht leicht entbehren kann.",privH:"Datenschutz",priv1:"Diese Seite setzt keine Cookies, nutzt keine Analyse- oder Tracking-Dienste und fragt keine personenbezogenen Daten ab. Ihre Sprachwahl wird nicht gespeichert.",priv2:"Diese Website soll auf GitHub Pages gehostet werden. GitHub protokolliert und speichert die IP-Adressen der Besucher zu Sicherheitszwecken, gemäß seiner eigenen Datenschutzerklärung. Ich habe keinen Zugriff auf diese Protokolle.",priv3:"Sobald Beiträge möglich sind, verarbeitet der Zahlungsanbieter Ihre Zahlungsdaten nach seiner eigenen Datenschutzrichtlinie. Was ich von ihm erhalte, wird hier vor dem Start aufgeführt.",priv4:"Die Teilen-Schaltfläche nutzt das Teilen-Menü Ihres Geräts oder kopiert den Link. Es wird nichts an mich gesendet."},
+es:{langLabel:"Idioma",skip:"Ir al contenido",h1:"¿Pueden 100 millones de desconocidos hacer rico a un desconocido?",sub:"Sin caridad. Sin historias lacrimógenas. Solo curiosidad.",lead:"Una persona anónima pide 1 € a desconocidos, abiertamente para uso personal. Cada euro, comisión e impuesto se publicará.",amountLabel:"Recaudado (bruto)",contribLabel:"Contribuciones recibidas",contribNote:"Cuenta pagos, no personas. Una persona puede contribuir más de una vez.",netLabel:"Ingreso neto",netNote:"Tras comisiones, devoluciones e impuestos. Detalles abajo.",goalLabel:"Objetivo: 100.000.000 contribuciones",pct:"{p} del objetivo",notOpen:"Aún no abierto",unavailable:"No disponible temporalmente",updated:"Última actualización {d}. Actualizado a mano a partir de los registros del proveedor de pago — no en directo.",updatedNone:"Las cifras aparecerán aquí cuando se abran las contribuciones.",updatedErr:"No se pudieron cargar las cifras o no superaron la validación, así que no se muestra ninguna.",payClosed:"Contribuciones aún no abiertas",give:"Dar 1 €",payNote:"Los pagos siguen cerrados hasta que un proveedor de pago y la situación fiscal se confirmen por escrito.",share:"Compartir el experimento",shareText:"¿Pueden 100 millones de desconocidos hacer rico a un desconocido? Sin caridad. Sin historias lacrimógenas. Solo curiosidad.",copied:"Enlace copiado.",copyFail:"Copia este enlace:",whatH:"Qué es esto",what1:"Un experimento público: ¿darán desconocidos un euro a una persona anónima que dice claramente que el dinero es para uso personal?",what2:"No hay causa ni recompensa. Los vídeos y este registro son gratis para todos, den o no.",timelineH:"Calendario e hitos",ph1:"Preparación",ph1d:"Web, reglas y materiales preparados.",ph2:"Comprobaciones",ph2d:"Confirmación por escrito de un proveedor de pago y de la administración tributaria.",ph3:"Lanzamiento",ph3d:"Se abren las contribuciones. La fecha se anunciará primero aquí.",stDone:"Hecho",stNow:"En curso",stLive:"En marcha",stClosed:"Cerrado",stNext:"Sin empezar",msH:"Hitos (contribuciones)",msHit:"Alcanzado",msOpen:"No alcanzado",msUnknown:"Desconocido",finH:"Transparencia financiera",finIntro:"Todas las cifras se copian de los extractos del proveedor de pago. Los impuestos se muestran una vez liquidados o pagados.",gross:"Contribuciones brutas",fees:"Comisiones de pago",refunds:"Devoluciones y contracargos",taxesPaid:"Impuestos pagados",taxOwed:"Impuesto debido, aún no pagado",net:"Ingreso neto",logH:"Registro de transparencia",logEmpty:"Aún no hay entradas. El registro empieza cuando se abran las contribuciones.",logErr:"El registro no está disponible temporalmente.",colDate:"Fecha",colContrib:"Contribuciones",colGross:"Bruto",colFees:"Comisiones",colRefunds:"Devoluciones",colTaxes:"Imp. pagados",colNet:"Neto",colNote:"Nota",faqH:"Preguntas frecuentes",q1:"¿A dónde va el dinero?",a1:"A mí, personalmente. No es caridad ni es deducible.",q2:"¿Por qué anónimo?",a2:"Para que el experimento trate de la pregunta, no de una persona. Soy anónimo para el público, no para el proveedor de pago ni para la administración tributaria.",q3:"¿Es una estafa?",a3:"Pregunta justa. No se promete nada, cada cifra procede de registros de pago y los pagos siguen cerrados hasta terminar las comprobaciones legales.",q4:"¿Puedo recuperar mi euro?",a4:"Las reglas de devolución se publicarán aquí antes de abrir las contribuciones.",q5:"¿Verás los datos de mi tarjeta?",a5:"No. Los pagos los gestionará un proveedor de pago autorizado, que se nombrará aquí cuando se apruebe.",q6:"¿Quién no debería contribuir?",a6:"Los menores de 18 años y quien no pueda prescindir fácilmente de 1 €.",privH:"Privacidad",priv1:"Esta página no instala cookies, no usa analítica ni rastreadores y no te pide datos personales. Tu elección de idioma no se guarda.",priv2:"Este sitio se alojará en GitHub Pages. GitHub registra y conserva las direcciones IP de los visitantes por motivos de seguridad, según su propia declaración de privacidad. No tengo acceso a esos registros.",priv3:"Cuando se abran las contribuciones, el proveedor de pago tratará tus datos de pago según su propia política. Lo que yo reciba de él se indicará aquí antes del lanzamiento.",priv4:"El botón de compartir usa el menú de compartir de tu dispositivo o copia el enlace. No se me envía nada."}
+};
+const LOCALES = {en:"en-IE",nl:"nl-BE",fr:"fr-BE",de:"de-DE",es:"es-ES"};
+const MILESTONES = [1,10,100,1000,10000,100000,1000000,10000000,100000000];
+let lang = "en", state = {kind:"loading", data:null};
+
+const $ = id => document.getElementById(id);
+const t = k => (T[lang] && T[lang][k]) || T.en[k] || k;
+const eur = n => new Intl.NumberFormat(LOCALES[lang],{style:"currency",currency:"EUR"}).format(n);
+const int = n => new Intl.NumberFormat(LOCALES[lang]).format(n);
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---- Validation: anything doubtful => "Temporarily unavailable" ---- */
+const COSTS = ["fees","refunds"];
+const isMoney = v => typeof v === "number" && Number.isFinite(v) && Math.abs(Math.round(v*100) - v*100) < 1e-6;
+const isPos = v => isMoney(v) && v >= 0;
+const isCount = v => Number.isInteger(v) && v >= 0;
+const near = (a,b) => Math.abs(a-b) < 0.005;
+/* Log rows: net = gross - fees - refunds - taxes_paid (net may be negative). */
+function validRow(r){
+  return r && typeof r === "object" && isCount(r.contributions) && isPos(r.gross) && isPos(r.fees) && isPos(r.refunds) &&
+    isPos(r.taxes_paid) && isMoney(r.net) && near(r.gross - r.fees - r.refunds - r.taxes_paid, r.net);
+}
+/* Totals: net = gross - fees - refunds - taxes_paid - tax_outstanding. */
+function validTotals(t){
+  return t && typeof t === "object" && isCount(t.contributions) && isPos(t.gross) && isPos(t.fees) && isPos(t.refunds) &&
+    isPos(t.taxes_paid) && isPos(t.tax_outstanding) && isMoney(t.net) &&
+    near(t.gross - t.fees - t.refunds - t.taxes_paid - t.tax_outstanding, t.net);
+}
+function validate(d){
+  if (!d || d.schema !== 2 || d.currency !== "EUR") return null;
+  if (d.fixture === true && !IS_LOCAL) return null;          // test data can never show on a public host
+  if (!["not_open","open","closed"].includes(d.status)) return null;
+  const up = Date.parse(d.updated);
+  if (!Number.isFinite(up) || up > Date.now() + 86400000) return null;
+  if (!Array.isArray(d.log) || !validTotals(d.totals)) return null;
+  for (const e of d.log) {
+    if (!validRow(e) || !/^\d{4}-\d{2}-\d{2}$/.test(e.date) || !Number.isFinite(Date.parse(e.date))) return null;
+    if (e.note != null && (typeof e.note !== "string" || e.note.length > 200)) return null;
+  }
+  const tot = d.totals, sum = k => d.log.reduce((s,e) => s + e[k], 0);
+  if (!d.log.length) {
+    if (tot.contributions || tot.gross || tot.fees || tot.refunds || tot.taxes_paid || tot.tax_outstanding || tot.net) return null;
+  } else {
+    if (sum("contributions") !== tot.contributions) return null;
+    if (!["gross","fees","refunds","taxes_paid"].every(k => near(sum(k), tot[k]))) return null;
+    if (!near(sum("net") - tot.tax_outstanding, tot.net)) return null;
+  }
+  if (d.status === "not_open" && (tot.contributions !== 0 || d.log.length)) return null;
+  return d;
+}
+
+/* ---- Rendering ---- */
+function setText(el, txt, isState){ el.textContent = txt; el.classList.toggle("state", !!isState); }
+function countUp(el, to, fmt){
+  if (reduceMotion || to === 0) { el.textContent = fmt(to); return; }
+  const start = performance.now(), dur = 1100;
+  (function step(now){ const k = Math.min(1,(now-start)/dur), e = 1-Math.pow(1-k,3);
+    el.textContent = fmt(k < 1 ? to*e : to); if (k < 1) requestAnimationFrame(step); })(start);
+}
+function renderStats(animate){
+  const g = $("v-gross"), c = $("v-contrib"), n = $("v-net"), p = $("v-pct"), fill = $("fill"), bar = $("bar"), up = $("updated");
+  if (state.kind === "loading") return;
+  if (state.kind === "error" || state.kind === "not_open") {
+    const msg = t(state.kind === "error" ? "unavailable" : "notOpen");
+    [g,c,n].forEach(el => setText(el, msg, true));
+    p.textContent = ""; fill.style.width = "0"; bar.removeAttribute("aria-valuenow"); bar.setAttribute("aria-valuetext", msg);
+    up.textContent = t(state.kind === "error" ? "updatedErr" : "updatedNone");
+    return;
+  }
+  const d = state.data, tot = d.totals;
+  [g,c,n].forEach(el => el.classList.remove("state"));
+  if (animate) { countUp(g, tot.gross, eur); countUp(c, tot.contributions, v => int(Math.round(v))); countUp(n, tot.net, eur); }
+  else { g.textContent = eur(tot.gross); c.textContent = int(tot.contributions); n.textContent = eur(tot.net); }
+  const pct = tot.contributions / GOAL * 100;
+  const pctTxt = new Intl.NumberFormat(LOCALES[lang],{maximumSignificantDigits:3}).format(pct) + " %";
+  p.textContent = t("pct").replace("{p}", pctTxt);
+  fill.style.width = Math.min(100, pct) + "%";
+  bar.setAttribute("aria-valuenow", String(Math.min(100,pct))); bar.setAttribute("aria-valuetext", p.textContent);
+  up.textContent = t("updated").replace("{d}", new Date(d.updated).toLocaleString(LOCALES[lang],{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}) + " UTC");
+}
+function renderMilestones(){
+  const ul = $("ms"); ul.innerHTML = "";
+  const known = state.kind === "ok" || state.kind === "not_open";
+  const count = state.kind === "ok" ? state.data.totals.contributions : 0;
+  MILESTONES.forEach(m => {
+    const li = document.createElement("li"), hit = known && count >= m;
+    if (hit) li.className = "hit";
+    const n = document.createElement("span"); n.className = "n"; n.textContent = int(m);
+    const s = document.createElement("span"); s.className = "s"; s.textContent = known ? t(hit ? "msHit" : "msOpen") : t("msUnknown");
+    li.append(n, s); ul.append(li);
+  });
+}
+function renderFinance(){
+  const fin = $("fin"), log = $("log"); fin.innerHTML = ""; log.innerHTML = "";
+  const rows = ["gross","fees","refunds","taxesPaid","taxOwed","net"];
+  const field = {gross:"gross",fees:"fees",refunds:"refunds",taxesPaid:"taxes_paid",taxOwed:"tax_outstanding",net:"net"};
+  rows.forEach(k => {
+    const a = document.createElement("div"); a.textContent = t(k);
+    const b = document.createElement("div"); b.className = "amt";
+    if (state.kind === "ok") b.textContent = (k !== "gross" && k !== "net" ? "− " : "") + eur(state.data.totals[field[k]]);
+    else b.textContent = t(state.kind === "error" ? "unavailable" : state.kind === "loading" ? "…" : "notOpen");
+    fin.append(a, b);
+  });
+  if (state.kind === "error") { const p = document.createElement("p"); p.className = "empty"; p.textContent = t("logErr"); log.append(p); return; }
+  if (state.kind !== "ok" || !state.data.log.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = t("logEmpty"); log.append(p); return; }
+  const wrap = document.createElement("div"); wrap.className = "tablewrap";
+  const tb = document.createElement("table"), cap = document.createElement("caption"); cap.className = "sr"; cap.textContent = t("logH"); tb.append(cap);
+  const head = tb.createTHead().insertRow();
+  ["colDate","colContrib","colGross","colFees","colRefunds","colTaxes","colNet","colNote"].forEach(k => { const th = document.createElement("th"); th.scope = "col"; th.textContent = t(k); head.append(th); });
+  const body = tb.createTBody();
+  [...state.data.log].sort((a,b) => b.date.localeCompare(a.date)).forEach(e => {
+    const r = body.insertRow();
+    [new Date(e.date+"T00:00:00Z").toLocaleDateString(LOCALES[lang],{timeZone:"UTC"}), int(e.contributions), eur(e.gross), eur(e.fees), eur(e.refunds), eur(e.taxes_paid), eur(e.net), e.note || ""]
+      .forEach(v => { const td = r.insertCell(); td.textContent = v; });
+  });
+  wrap.append(tb); log.append(wrap);
+}
+function renderTimeline(){
+  const s = (state.kind === "ok" || state.kind === "not_open") ? state.data.status : "not_open";
+  const phases = s === "not_open" ? ["done","now",""] : ["done","done", s === "open" ? "now" : "done"];
+  const tags = {done:"stDone", now:"stNow", "":"stNext"};
+  ["tl1","tl2","tl3"].forEach((id,i) => { const li = $(id); li.className = phases[i];
+    const tag = li.querySelector(".tag"); tag.dataset.i18n = (i === 2 && s === "open") ? "stLive" : (i === 2 && s === "closed") ? "stClosed" : tags[phases[i]]; tag.textContent = t(tag.dataset.i18n); });
+}
+function renderPay(){
+  const g = $("give");
+  if (PAY_URL && state.kind === "ok" && state.data.status === "open") {
+    g.href = PAY_URL; g.rel = "noopener"; g.removeAttribute("aria-disabled"); g.removeAttribute("role"); g.textContent = t("give");
+  } else { g.removeAttribute("href"); g.setAttribute("aria-disabled","true"); g.textContent = t("payClosed"); }
+}
+function renderSocial(){
+  const nav = $("social"); nav.innerHTML = "";
+  const entries = Object.entries(SOCIAL).filter(([,u]) => /^https:\/\//.test(u));
+  entries.forEach(([name,u]) => { const a = document.createElement("a"); a.href = u; a.rel = "noopener me"; a.textContent = name; nav.append(a); });
+  nav.style.display = entries.length ? "flex" : "none";
+}
+function applyLang(l){
+  lang = T[l] ? l : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+  document.title = "The Anonymous Euro — " + t("h1");
+  renderStats(false); renderTimeline(); renderMilestones(); renderFinance(); renderPay();
+}
+
+/* ---- Share ---- */
+$("share").addEventListener("click", async () => {
+  const url = CANONICAL_URL || location.href.split("#")[0], msg = $("sharemsg"), box = $("copybox");
+  msg.textContent = ""; box.style.display = "none";
+  if (navigator.share) { try { await navigator.share({title:"The Anonymous Euro", text:t("shareText"), url}); return; } catch (e) { if (e && e.name === "AbortError") return; } }
+  try { await navigator.clipboard.writeText(url); msg.textContent = t("copied"); }
+  catch { msg.textContent = t("copyFail"); box.value = url; box.style.display = "block"; box.focus(); box.select(); }
+});
+
+/* ---- Language buttons ---- */
+const nav = $("langs");
+Object.keys(T).forEach(l => { const b = document.createElement("button"); b.type = "button"; b.textContent = l.toUpperCase(); b.dataset.l = l;
+  b.setAttribute("aria-label", {en:"English",nl:"Nederlands",fr:"Français",de:"Deutsch",es:"Español"}[l]); b.onclick = () => applyLang(l); nav.append(b); });
+
+/* ---- Reveal on scroll ---- */
+if ("IntersectionObserver" in window && !reduceMotion) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+
+/* ---- Start ---- */
+renderSocial();
+applyLang((navigator.language || "en").slice(0,2).toLowerCase());
+fetch(DATA_URL, {cache:"no-store"})
+  .then(r => { if (!r.ok) throw new Error("http"); return r.json(); })
+  .then(d => { const v = validate(d); if (!v) throw new Error("invalid");
+               state = {kind: v.status === "not_open" ? "not_open" : "ok", data: v}; })
+  .catch(() => { state = {kind:"error", data:null}; })
+  .then(() => { renderStats(true); renderTimeline(); renderMilestones(); renderFinance(); renderPay(); });
+</script>
+</body>
+</html>
